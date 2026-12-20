@@ -19,3 +19,6 @@ data/wholesale.json
 
 # Локальні налаштування інструментів
 .claude/
+
+# IDE
+.idea/

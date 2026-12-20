@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+
+/* ================================================================
+   STAROK — «Складський лоток». Рішення: .interface-design/system.md
+================================================================ */
+
+@theme {
+  --font-display: 'Unbounded', 'Golos Text', system-ui, sans-serif;
+  --font-sans: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Оцинкована сталь: один холодний тон, змінюється лише світлість */
+  --color-zinc-50: #f4f6f7;
+  --color-zinc-100: #e9ecee;
+  --color-zinc-150: #e0e4e7;
+  --color-zinc-200: #d8dde1;
+  --color-zinc-300: #bcc3c9;
+  --color-zinc-400: #9aa3ab;
+  --color-zinc-500: #78818a;
+  --color-zinc-600: #5a636b;
+  --color-zinc-700: #3e454c;
+  --color-oxide: #1a1d20;
+  --color-oxide-2: #24282c;
+  --color-label: #ffffff;
+
+  /* Колір дії: синій складських лотків */
+  --color-bin: #2448c8;
+  --color-bin-deep: #1a3699;
+  --color-bin-wash: #e7ecfb;
+
+  /* Гірчиця: колір дії і вибраного стану. Текст на ній лише темний (oxide 7.1:1) */
+  --color-mustard: #d4a017;
+  --color-mustard-deep: #b38610; /* hover / active, точка радіо (3.3:1 на білому) */
+  --color-mustard-wash: #f5e6b8; /* м'який фон вибраного, бейджі */
+  --color-mustard-ink: #8a6508; /* фокус-кільце і дрібний гірчичний текст: 4.1:1 на zinc-100, 5.3:1 на білому */
+
+  /* Матеріали покриттів (лише для зразків і 3D) */
+  --color-yellow-zinc: #cfa632;
+  --color-ok: #1e7a46;
+  --color-ok-wash: #e3f2e9;
+  --color-err: #b8322a;
+  --color-err-wash: #fbe9e7;
+
+  --radius-ctl: 8px;
+  --radius-label: 6px;
+  --radius-bin: 14px;
+  --radius-sheet: 20px;
+
+  --ease-out-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --breakpoint-xs: 420px;
+}
+
+:root {
+  --header-h: 68px;
+  --line: rgb(26 29 32 / 0.1);
+  --line-strong: rgb(26 29 32 / 0.18);
+  --lift-1: 0 0 0 1px rgb(26 29 32 / 0.06), 0 1px 2px rgb(26 29 32 / 0.05);
+  --lift-2: 0 0 0 1px rgb(26 29 32 / 0.06), 0 1px 2px rgb(26 29 32 / 0.05), 0 10px 28px -10px rgb(26 29 32 / 0.18);
+  --lift-3: 0 0 0 1px rgb(26 29 32 / 0.08), 0 24px 64px -16px rgb(26 29 32 / 0.32);
+  --inset: inset 0 1px 2px rgb(26 29 32 / 0.08), inset 0 0 0 1px rgb(26 29 32 / 0.06);
+  /* Зразки металу для чипів покриттів */
+  --metal-zinc: linear-gradient(135deg, #f3f5f7 0%, #b7c0c8 38%, #eef1f4 55%, #8c97a1 100%);
+  --metal-yellow: linear-gradient(135deg, #f6e3a1 0%, #c79a2b 35%, #e9c96a 52%, #9c7a22 78%, #b8c46a 100%);
+  --metal-oxide: linear-gradient(135deg, #5a5f66 0%, #1d2024 40%, #3a3f45 58%, #101214 100%);
+  --metal-plain: linear-gradient(135deg, #e4e7ea 0%, #9ea6ad 45%, #d1d6da 60%, #737c84 100%);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* На телефоні шапка має другий рядок з пошуком */
+    scroll-padding-top: calc(var(--header-h) + 68px);
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: calc(var(--header-h) + 12px);
+    }
+  }
+  body {
+    @apply bg-zinc-50 font-sans text-oxide antialiased;
+    font-size: 16px;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+  button,
+  [role='button'],
+  label[for],
+  summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mustard-ink);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-mustard-wash);
+    color: var(--color-oxide);
+  }
+  mark {
+    background: var(--color-mustard-wash);
+    color: var(--color-oxide);
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Типорозмір на етикетці — головний текст товару */
+  .size-type {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+  }
+
+  /* ── Кнопки ─────────────────────────────── */
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-ctl px-5 text-[15px] font-semibold whitespace-nowrap select-none;
+    transition:
+      transform 140ms var(--ease-out-snap),
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    @apply bg-mustard text-oxide hover:bg-mustard-deep;
+  }
+  .btn-secondary {
+    @apply bg-label text-oxide hover:bg-zinc-50;
+    box-shadow: var(--lift-1);
+  }
+  .btn-dark {
+    @apply bg-oxide text-white hover:bg-oxide-2;
+  }
+  .btn-quiet {
+    @apply h-auto px-0 text-bin underline-offset-4 hover:underline;
+  }
+  .btn-icon {
+    @apply inline-flex size-11 items-center justify-center rounded-ctl text-zinc-600 hover:bg-zinc-100 hover:text-oxide;
+    transition:
+      transform 140ms var(--ease-out-snap),
+      background-color 160ms ease;
+  }
+  .btn-icon:active {
+    transform: scale(0.94);
+  }
+
+  /* ── Поля ───────────────────────────────── */
+  .field {
+    @apply block h-12 w-full rounded-ctl bg-zinc-100 px-3.5 text-[16px] text-oxide placeholder:text-zinc-600;
+    box-shadow: var(--inset);
+    transition:
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+  .field:hover {
+    @apply bg-zinc-150;
+  }
+  .field:focus {
+    @apply bg-label outline-none;
+    box-shadow:
+      inset 0 0 0 1.5px var(--color-mustard-ink),
+      0 0 0 4px rgb(212 160 23 / 0.28);
+  }
+  .field[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 1.5px var(--color-err);
+    background: var(--color-err-wash);
+  }
+  textarea.field {
+    @apply h-auto py-3;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[14px] font-medium text-oxide;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[13px] text-zinc-600;
+  }
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-[13px] font-medium text-err;
+  }
+
+  /* ── Поверхні ───────────────────────────── */
+  .bin {
+    @apply rounded-bin bg-zinc-100;
+    box-shadow: var(--lift-1);
+  }
+  .label-slot {
+    @apply rounded-label bg-label;
+    box-shadow: var(--inset);
+  }
+  .card {
+    @apply rounded-bin bg-label;
+    box-shadow: var(--lift-1);
+  }
+
+  .kbd {
+    @apply inline-flex h-6 min-w-6 items-center justify-center rounded-[5px] bg-zinc-100 px-1.5 text-[12px] font-medium text-zinc-600;
+    box-shadow: inset 0 -1px 0 rgb(26 29 32 / 0.12);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-zinc-300) transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Плавні переходи між станами каталогу: View Transitions, де підтримуються */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+/* Зменшений рух: прибираємо переміщення й масштаб, кольори та прозорість лишаються як зворотний зв'язок */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:active:not(:disabled),
+  .btn-icon:active,
+  [class*='active:scale'] {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vercel
+.netlify
+
+# Замовлення та заявки (персональні дані клієнтів)
+data/
+
+# Р›РѕРєР°Р»СЊРЅС– Р·Р°РјРѕРІР»РµРЅРЅСЏ, С‚РёРјС‡Р°СЃРѕРІС– С„Р°Р№Р»Рё
+data/orders.json
+data/wholesale.json
+*.tmp
+.cache/
+
+# Р›РѕРєР°Р»СЊРЅС– РЅР°Р»Р°С€С‚СѓРІР°РЅРЅСЏ С–РЅСЃС‚СЂСѓРјРµРЅС‚С–РІ
+.claude/

@@ -9,11 +9,11 @@ dist
 .netlify
 
 # ���������� �� ������ (����������� ���� �볺���)
-data/
+/data/
 
 # Локальні замовлення, тимчасові файли
-data/orders.json
-data/wholesale.json
+/data/orders.json
+/data/wholesale.json
 *.tmp
 .cache/
 
@@ -25,3 +25,5 @@ data/wholesale.json
 
 .vercel
 .env*
+
+!.env.example
